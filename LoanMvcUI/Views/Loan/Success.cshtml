@@ -1,0 +1,9 @@
+@model LoanMvcUI.Models.LoanResult
+
+<h2>Loan Application Result</h2>
+
+<p><strong>Status:</strong> @Model.Status</p>
+<p><strong>Interest Rate:</strong> @Model.InterestRate %</p>
+<p><strong>Monthly EMI:</strong> ₹ @Model.Emi.ToString("F2")</p>
+
+<a href="/Loan/ApplyLoan">Apply Another Loan</a>

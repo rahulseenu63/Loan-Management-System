@@ -1,0 +1,97 @@
+
+@model LoanMvcUI.Models.LoanModel
+
+<h2 class="mb-4">Loan Application Form</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+<form asp-controller="Loan" asp-action="ApplyLoan" method="post">
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label>Customer Name</label>
+        <input asp-for="CustomerName" class="form-control" />
+        <span asp-validation-for="CustomerName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Phone Number</label>
+        <input asp-for="PhoneNumber" class="form-control" />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Loan Type</label>
+
+        <input asp-for="LoanType"
+               class="form-control"
+               readonly />
+
+        <input type="hidden" asp-for="LoanType" />
+
+        <span asp-validation-for="LoanType" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Loan Amount</label>
+        <input asp-for="LoanAmount" class="form-control" />
+        <span asp-validation-for="LoanAmount" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Tenure (Years)</label>
+        <input asp-for="TenureYears" class="form-control" />
+        <span asp-validation-for="TenureYears" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Age</label>
+        <input asp-for="Age" class="form-control" />
+        <span asp-validation-for="Age" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Monthly Income</label>
+        <input asp-for="Income" class="form-control" />
+        <span asp-validation-for="Income" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>CIBIL Score</label>
+        <input asp-for="Cibil" class="form-control" />
+        <span asp-validation-for="Cibil" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Gender</label>
+        <select asp-for="Gender" class="form-control">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+
+        <span asp-validation-for="Gender" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Aadhar Number</label>
+        <input asp-for="AadharNumber" class="form-control" />
+        <span asp-validation-for="AadharNumber" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Apply Loan
+    </button>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

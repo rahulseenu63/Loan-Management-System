@@ -1,0 +1,27 @@
+@model LoanMvcUI.Models.AdminLoginModel
+
+<h2>Admin Login</h2>
+
+<form asp-action="Login" method="post">
+
+    <div asp-validation-summary="All" style="color:red"></div>
+
+    <div>
+        <label>Username</label>
+        <input asp-for="Username" class="form-control" />
+    </div>
+
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" type="password" class="form-control" />
+    </div>
+
+    <br>
+
+    <button type="submit">Login</button>
+
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial"/>
+}
